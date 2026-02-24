@@ -59,7 +59,7 @@
         container.appendChild(empty);
         return;
       }
-      // Bepaal groepen: Volgende week (gepland) en Afgelopen 2 weken
+      // Bepaal groepen: Volgende week (gepland), Deze week en Afgelopen 2 weken
       const today = new Date();
       const isoMonday = (d) => {
         const tmp = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
@@ -67,15 +67,20 @@
         tmp.setUTCDate(tmp.getUTCDate() - day);
         return tmp;
       };
-      const nextWeekMonday = (() => { const m = isoMonday(today); m.setUTCDate(m.getUTCDate() + 7); return m; })();
+      const thisWeekMonday = isoMonday(today);
+      const thisWeekSunday = (() => { const m = new Date(thisWeekMonday); m.setUTCDate(m.getUTCDate() + 6); return m; })();
+      const nextWeekMonday = (() => { const m = new Date(thisWeekMonday); m.setUTCDate(m.getUTCDate() + 7); return m; })();
       const nextWeekSunday = (() => { const m = new Date(nextWeekMonday); m.setUTCDate(m.getUTCDate() + 6); return m; })();
+      const prevTwoWeeksStart = (() => { const m = new Date(thisWeekMonday); m.setUTCDate(m.getUTCDate() - 14); return m; })();
+      const prevTwoWeeksEnd = (() => { const m = new Date(thisWeekMonday); m.setUTCDate(m.getUTCDate() - 1); return m; })();
       const toDate = (row) => {
         const dstr = row.scheduled_date || (row.finalized_at ? row.finalized_at.split(' ')[0] : '');
         return dstr ? new Date(dstr + 'T00:00:00') : null;
       };
 
       const upcomingNextWeek = [];
-      const past14Days = [];
+      const thisWeek = [];
+      const past2Weeks = [];
       data.forEach(row => {
         const d = toDate(row);
         if (!d) return;
@@ -84,14 +89,19 @@
           upcomingNextWeek.push(row);
           return;
         }
-        const fourteenAgo = new Date();
-        fourteenAgo.setDate(fourteenAgo.getDate() - 14);
-        if (du >= fourteenAgo && du <= today) past14Days.push(row);
+        if (du >= thisWeekMonday && du <= thisWeekSunday) {
+          thisWeek.push(row);
+          return;
+        }
+        if (du >= prevTwoWeeksStart && du <= prevTwoWeeksEnd) {
+          past2Weeks.push(row);
+        }
       });
 
-      // Sorteer: komende week oplopend, afgelopen 2 weken aflopend
+      // Sorteer: komende week oplopend, deze/past weken aflopend
       upcomingNextWeek.sort((a,b) => (a.scheduled_date||'').localeCompare(b.scheduled_date||''));
-      past14Days.sort((a,b) => (b.scheduled_date||b.finalized_at||'').localeCompare(a.scheduled_date||a.finalized_at||''));
+      thisWeek.sort((a,b) => (b.scheduled_date||b.finalized_at||'').localeCompare(a.scheduled_date||a.finalized_at||''));
+      past2Weeks.sort((a,b) => (b.scheduled_date||b.finalized_at||'').localeCompare(a.scheduled_date||a.finalized_at||''));
 
       // Helper om kaart te bouwen
       function buildCard(row) {
@@ -154,6 +164,28 @@
       container.classList.remove('grid');
       container.innerHTML = '';
 
+
+      // Deze week
+      const secPastTitle = document.createElement('h3');
+      secPastTitle.className = 'section-title';
+      secPastTitle.textContent = 'Deze week';
+      container.appendChild(secPastTitle);
+      const secPastGrid = document.createElement('div');
+      // twee naast elkaar, gecentreerd
+      secPastGrid.style.display = 'grid';
+      secPastGrid.style.gridTemplateColumns = 'repeat(2, minmax(240px, 1fr))';
+      secPastGrid.style.gap = '16px';
+      secPastGrid.style.maxWidth = '720px';
+      secPastGrid.style.margin = '0 auto';
+      if (thisWeek.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'muted';
+        empty.textContent = 'Geen sessies deze week.';
+        secPastGrid.appendChild(empty);
+      } else {
+        thisWeek.forEach(row => secPastGrid.appendChild(buildCard(row)));
+      }
+      container.appendChild(secPastGrid);
       // Volgende week
       const secUpcomingTitle = document.createElement('h3');
       secUpcomingTitle.className = 'section-title';
@@ -175,27 +207,27 @@
       }
       container.appendChild(secUpcomingGrid);
 
+
       // Afgelopen 2 weken
-      const secPastTitle = document.createElement('h3');
-      secPastTitle.className = 'section-title';
-      secPastTitle.textContent = 'Afgelopen 2 weken';
-      container.appendChild(secPastTitle);
-      const secPastGrid = document.createElement('div');
-      // twee naast elkaar, gecentreerd
-      secPastGrid.style.display = 'grid';
-      secPastGrid.style.gridTemplateColumns = 'repeat(2, minmax(240px, 1fr))';
-      secPastGrid.style.gap = '16px';
-      secPastGrid.style.maxWidth = '720px';
-      secPastGrid.style.margin = '0 auto';
-      if (past14Days.length === 0) {
-        const empty = document.createElement('div');
-        empty.className = 'muted';
-        empty.textContent = '';
-        secPastGrid.appendChild(empty);
+      const secPrevTitle = document.createElement('h3');
+      secPrevTitle.className = 'section-title';
+      secPrevTitle.textContent = 'Afgelopen 2 weken';
+      container.appendChild(secPrevTitle);
+      const secPrevGrid = document.createElement('div');
+      secPrevGrid.style.display = 'grid';
+      secPrevGrid.style.gridTemplateColumns = 'repeat(2, minmax(240px, 1fr))';
+      secPrevGrid.style.gap = '16px';
+      secPrevGrid.style.maxWidth = '720px';
+      secPrevGrid.style.margin = '0 auto';
+      if (past2Weeks.length === 0) {
+        const emptyPrev = document.createElement('div');
+        emptyPrev.className = 'muted';
+        emptyPrev.textContent = 'Geen sessies in de afgelopen 2 weken.';
+        secPrevGrid.appendChild(emptyPrev);
       } else {
-        past14Days.forEach(row => secPastGrid.appendChild(buildCard(row)));
+        past2Weeks.forEach(row => secPrevGrid.appendChild(buildCard(row)));
       }
-      container.appendChild(secPastGrid);
+      container.appendChild(secPrevGrid);
 
     }
     render();
@@ -203,3 +235,4 @@
 </body>
 
 </html>
+ 
