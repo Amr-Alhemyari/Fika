@@ -1,0 +1,64 @@
+/* Header */
+.site-header.dark {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    padding: 16px 40px;
+    background: var(--card);
+    justify-content: space-between;
+    box-shadow: 0 10px 24px rgba(16, 24, 40, 0.08),
+      0 2px 6px rgba(16, 24, 40, 0.05);
+  }
+
+
+  /* Nav (dark header) */
+  .main-nav {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+  }
+  .nav-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 16px;
+    max-width: max-content;
+  }
+  .nav-link:hover {
+    color: var(--primary);
+  }
+
+
+  /* Dark header variant to match rad page */
+  .site-header.dark {
+    background: #ffffff;
+    border-bottom: 1px solid rgb(37, 185, 101);
+    color: black;
+    justify-content: space-between;
+  }
+  .site-header.dark .logo-icon {
+    color: var(--primary);
+  }
+  .site-header.dark .brand {
+    color: black;
+  }
+  .site-header.dark .brand:hover {
+    color: var(--primary);
+    transition: 0.2s;
+  }
+  .site-header.dark .main-nav {
+    gap: 40px;
+  }
+  .site-header.dark .nav-link {
+    color: black;
+  }
+  .site-header.dark .nav-link:hover {
+    color: var(--primary);
+    transition: 0.2s;
+  }
+  .site-header.dark .nav-link.active {
+    color: var(--primary);
+    font-weight: 800;
+  }
