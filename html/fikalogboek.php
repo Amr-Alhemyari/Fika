@@ -152,6 +152,7 @@
             alert('Verwijderen mislukt');
           }
         });
+        
         actions.appendChild(del);
         card.appendChild(avatar);
         card.appendChild(title);

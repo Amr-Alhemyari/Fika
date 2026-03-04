@@ -370,21 +370,237 @@ body {
   font-weight: 700;
 }
 
-@media (max-width: 560px) {
+/* ===== TABLET MEDIA QUERIES (768px - 1024px) ===== */
+@media (max-width: 1024px) {
+  .main.dark,
+  .main {
+    padding: 24px 20px;
+    max-width: 100%;
+  }
+  
+  .content-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px;
+  }
+  
+  .chosen-display {
+    position: static;
+    transform: none;
+    margin: 0 0 16px 0;
+    max-width: 100%;
+    font-size: 32px;
+  }
+  
   .wheel-wrapper {
-    width: 340px;
-    height: 340px;
+    width: 400px;
+    height: 400px;
   }
+  
   .wheel-name {
-    width: 110px;
-    font-size: 12px;
-    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-130px)
-      rotate(calc(-1 * var(--angle)));
+    font-size: 16px;
   }
+  
+  .panel {
+    padding: 14px;
+  }
+  
+  .employee-list li {
+    padding: 8px 0;
+  }
+  
+  .add-form input {
+    font-size: 14px;
+    padding: 8px 10px;
+  }
+}
+
+/* ===== MOBILE MEDIA QUERIES (max-width: 768px) ===== */
+@media (max-width: 768px) {
+  .main.dark,
+  .main {
+    padding: 16px 12px;
+  }
+  
+  .content-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px;
+  }
+  
+  .chosen-display {
+    font-size: 26px;
+    padding: 12px 16px;
+    margin: 0 0 12px 0;
+  }
+  
+  .chosen-panel {
+    position: static;
+    top: auto;
+    order: -1;
+  }
+  
+  .chosen-value {
+    font-size: 26px;
+  }
+  
+  .wheel-wrapper {
+    width: 320px;
+    height: 320px;
+  }
+  
+  .wheel-name {
+    font-size: 13px;
+  }
+  
   .wheel-pointer {
-    top: -14px;
-    border-top-width: 22px;
-    border-left-width: 11px;
-    border-right-width: 11px;
+    top: -12px;
+    border-top-width: 20px;
+    border-left-width: 10px;
+    border-right-width: 10px;
+  }
+  
+  .panel {
+    padding: 12px;
+    border-radius: 8px;
+  }
+  
+  .panel h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+  
+  .add-form label {
+    font-size: 13px;
+  }
+  
+  .add-form input {
+    font-size: 13px;
+    padding: 8px 9px;
+    margin-bottom: 10px;
+  }
+  
+  .btn.primary,
+  .btn.big {
+    padding: 10px 20px;
+    font-size: 13px;
+  }
+  
+  .employee-list li {
+    padding: 6px 0;
+    font-size: 13px;
+  }
+  
+  .icon-btn {
+    padding: 4px;
+  }
+  
+  .spin-btn {
+    padding: 10px 18px;
+    font-size: 12px;
+  }
+  
+  .picked-grid {
+    gap: 10px;
+  }
+  
+  .picked-card {
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+  
+  .last-picked {
+    padding: 12px;
+  }
+}
+
+/* ===== SMALL MOBILE MEDIA QUERIES (max-width: 560px) ===== */
+@media (max-width: 560px) {
+  .main.dark,
+  .main {
+    padding: 12px 8px;
+  }
+  
+  .chosen-display {
+    font-size: 20px;
+    padding: 10px 12px;
+    margin: 0 0 10px 0;
+  }
+  
+  .chosen-value {
+    font-size: 22px;
+  }
+  
+  .wheel-wrapper {
+    width: 280px;
+    height: 280px;
+  }
+  
+  .wheel-name {
+    font-size: 11px;
+  }
+  
+  .wheel-container {
+    border-width: 5px;
+  }
+  
+  .wheel-pointer {
+    top: -10px;
+    border-top-width: 16px;
+    border-left-width: 8px;
+    border-right-width: 8px;
+  }
+  
+  .panel {
+    padding: 10px;
+  }
+  
+  .panel h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+  
+  .add-form label {
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+  
+  .add-form input {
+    font-size: 12px;
+    padding: 6px 8px;
+    margin-bottom: 8px;
+  }
+  
+  .btn.primary,
+  .btn.big {
+    padding: 8px 16px;
+    font-size: 11px;
+  }
+  
+  .employee-list li {
+    padding: 4px 0;
+    font-size: 11px;
+  }
+  
+  .spin-btn {
+    padding: 8px 14px;
+    font-size: 11px;
+  }
+  
+  .picked-grid {
+    gap: 6px;
+    margin-top: 8px;
+  }
+  
+  .picked-card {
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+  
+  .last-picked {
+    padding: 10px;
+    margin-top: 16px;
+  }
+  
+  .last-picked h3 {
+    font-size: 14px;
   }
 }

@@ -506,23 +506,210 @@ html {
   box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.5), 0 4px 10px rgba(220, 38, 38, 0.35);
 }
 
-@media (max-width: 540px) {
-  .wheel-wrapper {
-    width: 900px;
-    height: 900px;
+/* ===== TABLET MEDIA QUERIES (768px - 1024px) ===== */
+@media (max-width: 1024px) {
+  .main.dark {
+    grid-template-columns: 1fr;
+    padding: 24px 20px;
+    gap: 24px;
   }
+  
+  .wheel-area {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  
+  .last-picked {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 100%;
+  }
+  
+  .wheel-wrapper {
+    width: 480px;
+    height: 480px;
+  }
+  
+  .site-header.dark {
+    padding: 16px 20px;
+  }
+  
+  .site-header.dark .main-nav {
+    gap: 20px;
+  }
+  
+  .next-spin {
+    position: static;
+    transform: none;
+    margin-top: 20px;
+    width: 100%;
+    max-width: 300px;
+    display: block;
+    text-align: center;
+  }
+}
+
+/* ===== MOBILE MEDIA QUERIES (max-width: 768px) ===== */
+@media (max-width: 768px) {
+  .main.dark {
+    padding: 16px 12px;
+    gap: 16px;
+  }
+  
+  .wheel-wrapper {
+    width: 380px;
+    height: 380px;
+  }
+  
+  .wheel-container {
+    border-width: 8px;
+  }
+  
+  .wheel-name {
+    font-size: 18px;
+    padding: 30px;
+  }
+  
+  .wheel-pointer {
+    top: -16px;
+    border-top-width: 24px;
+    border-left-width: 12px;
+    border-right-width: 12px;
+  }
+  
+  .spin-btn {
+    padding: 12px 24px;
+    font-size: 14px;
+  }
+  
+  .picked-card {
+    font-size: 16px;
+    padding: 10px 14px;
+  }
+  
+  .picked-card button {
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+  
+  .site-header.dark {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .site-header.dark .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .intro h2 {
+    font-size: 24px;
+  }
+  
+  .intro p {
+    font-size: 14px;
+  }
+}
+
+/* ===== SMALL MOBILE MEDIA QUERIES (max-width: 540px) ===== */
+@media (max-width: 540px) {
+  .main.dark {
+    padding: 12px 8px;
+    gap: 12px;
+  }
+  
+  .wheel-wrapper {
+    width: 300px;
+    height: 300px;
+  }
+  
   .bulb-ring {
-    width: 700px;
-    height: 700px;
+    width: 250px;
+    height: 250px;
   }
 
   .wheel-container {
-    --label-radius: -150px;
+    --label-radius: -120px;
+    border-width: 6px;
   }
+  
+  .wheel-name {
+    font-size: 14px;
+    padding: 20px;
+    --label-radius: -110px;
+  }
+  
   .wheel-pointer {
-    top: -14px;
-    border-top-width: 22px;
-    border-left-width: 11px;
-    border-right-width: 11px;
+    top: -12px;
+    border-top-width: 18px;
+    border-left-width: 9px;
+    border-right-width: 9px;
+  }
+  
+  .spin-btn {
+    padding: 10px 18px;
+    font-size: 12px;
+    gap: 6px;
+  }
+  
+  .spin-btn .icon {
+    width: 14px;
+    height: 14px;
+  }
+  
+  .picked-grid {
+    gap: 8px;
+    margin-top: 12px;
+  }
+  
+  .picked-card {
+    font-size: 13px;
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  
+  .picked-card button {
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+  
+  .last-picked {
+    padding: 12px;
+    max-height: 280px;
+  }
+  
+  .last-picked h3 {
+    font-size: 18px;
+    margin: 0 0 8px;
+  }
+  
+  .next-spin {
+    padding: 12px 16px;
+    font-size: 13px;
+    border-radius: 10px;
+  }
+  
+  .intro h2 {
+    font-size: 20px;
+    margin: 0 0 4px;
+  }
+  
+  .intro p {
+    font-size: 12px;
+  }
+  
+  .site-header.dark .brand {
+    font-size: 16px;
+  }
+  
+  .site-header.dark .main-nav {
+    gap: 12px;
+    font-size: 12px;
+  }
+  
+  #employee-email {
+    font-size: 14px;
+    padding: 6px 10px;
   }
 }
